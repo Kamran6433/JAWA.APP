@@ -1,19 +1,19 @@
 version: 2
-# Dependabot looks for updates once a week, on Sunday morning at 06:00 UK time (the owner, 20 December 2026).
+# Once a week, on Sunday at 06:00 UK time, ONE pull request with every update of the week, of every kind below
+# together (the owner, 20 December 2026). A security fix still comes on its own, at once.
+multi-ecosystem-groups:
+  weekly:
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: Europe/London
 updates:
   - package-ecosystem: npm
     directory: "/"
-    schedule:
-      interval: weekly
-      day: sunday
-      time: "06:00"
-      timezone: Europe/London
-    open-pull-requests-limit: 10
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
   - package-ecosystem: github-actions
     directory: "/"
-    schedule:
-      interval: weekly
-      day: sunday
-      time: "06:00"
-      timezone: Europe/London
-    open-pull-requests-limit: 10
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
